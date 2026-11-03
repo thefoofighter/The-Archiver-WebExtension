@@ -12,7 +12,8 @@
 // ver 1.2.2  [Oct 2019] This update removes the archival service webCite as it no longer accepts public url's
 // ver 1.2.3  [Nov 2026] Fixes the Archive.is donation link (the old campaign link now shows an unrelated campaign),
 //            fixes the links between the settings pages, encodes urls sent to Archive.is, uses https for all services
-//            and ignores urls that cannot be archived (data:, blob:, file:, about:)
+//            and ignores urls that cannot be archived (data:, blob:, file:, about:).
+//            Archive.is is now off by default for new installs. Existing settings do not change.
 
 (function(){
 	// Get settings saved in local storage
@@ -26,7 +27,8 @@
 		// No need to check each, archive.org will do
 		if (archive_org == undefined){
 			archive_org = "true";
-			archive_is = "true";
+			// Archive.is is off for new installs, enable it in the settings page
+			archive_is = "false";
 			
 			// turn firstRun off
 			firstRun = 0;
